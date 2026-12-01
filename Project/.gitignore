@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+work/
+/cache/
+data/*
+!data/.gitkeep
+.env
+.venv/
+*.db
+logs/
+
+node_modules/
+__pycache__/
+.pytest_cache/
+.claude/
+.env
+!.env.example
+results.zip
+frontend/dist/
+ai-eng-project-claude-chat-part1.pdf
+
+# Gaussian splat preview: <set>.ply (compressed, base colour) and <set>.json are committed
+demo/splats/*.sh3.ply
+splat_work/
+splat_upload.zip
+splats.zip

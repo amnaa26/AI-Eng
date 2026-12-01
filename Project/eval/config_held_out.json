@@ -1,0 +1,25 @@
+{
+  "split": "held_out",
+  "rules": {
+    "blur_fraction_failing": 0.5,
+    "blur_fraction_borderline": 0.2,
+    "dark_fraction_failing": 0.5,
+    "dark_fraction_borderline": 0.2,
+    "dup_fraction_borderline": 9.9,
+    "isolated_fraction_failing": 0.5,
+    "isolated_fraction_borderline": 0.15,
+    "recon_good_fraction": 0.8,
+    "recon_border_fraction": 0.4
+  },
+  "quality": {
+    "BLUR_LOW": 60.0,
+    "DARK_LOW": 50.0,
+    "ISOLATED_MATCHES": 15,
+    "DUP_MAX_BITS": 4
+  },
+  "model": null,
+  "systems": [
+    "rules",
+    "rules_recon"
+  ]
+}

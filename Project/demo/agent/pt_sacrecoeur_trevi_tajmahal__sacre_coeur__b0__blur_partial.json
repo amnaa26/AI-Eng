@@ -1,0 +1,70 @@
+{
+  "set_id": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial",
+  "model": "openai/gpt-oss-120b",
+  "quality_thresholds": {
+    "BLUR_LOW": 60.0,
+    "DARK_LOW": 50.0,
+    "ISOLATED_MATCHES": 15,
+    "DUP_MAX_BITS": 4
+  },
+  "agent_checks": {
+    "diagnosis": {
+      "verdict": "borderline",
+      "cause": "blur",
+      "evidence": [
+        "blur_low_fraction=0.38",
+        "isolated_fraction=0.19"
+      ],
+      "advice": "Several images are blurry and a few have very little overlap with the rest. Retake the blurry pictures, especially the ones that are isolated, using a steady hand or a tripod and ensuring good lighting. Capture each view with enough overlap (around 60\u201170%) with neighboring photos to improve matching.",
+      "retake_images": [
+        "sacre_coeur_24292909_11972893303.jpg",
+        "sacre_coeur_28088482_1061487806.jpg",
+        "sacre_coeur_46459330_5716002401.jpg",
+        "sacre_coeur_77299481_4479618965.jpg",
+        "sacre_coeur_91671915_1791174514.jpg",
+        "sacre_coeur_93638576_44195081.jpg"
+      ],
+      "tools_used": [
+        "quality_report"
+      ],
+      "system": "agent_checks"
+    },
+    "recon_used": false,
+    "valid_first_try": true,
+    "grounded": true,
+    "llm_calls": 2,
+    "tokens": 2717,
+    "created": "2026-12-01T16:17:46+00:00"
+  },
+  "agent_recon": {
+    "diagnosis": {
+      "verdict": "borderline",
+      "cause": "blur",
+      "evidence": [
+        "blur_low_fraction 0.38",
+        "isolated_fraction 0.19",
+        "registered_fraction 0.69"
+      ],
+      "advice": "Some of the photos are noticeably blurry, which reduces overlap quality and leads to only about 70% of images being registered. Retake the blurry pictures with a steadier hand or faster shutter speed, and make sure each view overlaps well with its neighbors. Keeping lighting consistent will also help.",
+      "retake_images": [
+        "sacre_coeur_24292909_11972893303.jpg",
+        "sacre_coeur_28088482_1061487806.jpg",
+        "sacre_coeur_46459330_5716002401.jpg",
+        "sacre_coeur_77299481_4479618965.jpg",
+        "sacre_coeur_91671915_1791174514.jpg",
+        "sacre_coeur_93638576_44195081.jpg"
+      ],
+      "tools_used": [
+        "quality_report",
+        "run_reconstruction"
+      ],
+      "system": "agent_recon"
+    },
+    "recon_used": true,
+    "valid_first_try": true,
+    "grounded": true,
+    "llm_calls": 3,
+    "tokens": 4238,
+    "created": "2026-12-01T16:18:03+00:00"
+  }
+}

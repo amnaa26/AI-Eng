@@ -1,0 +1,13 @@
+numpy
+opencv-python-headless
+pydantic>=2
+pycolmap
+openai
+python-dotenv
+pytest
+fastapi
+uvicorn
+python-multipart
+pydantic-settings
+httpx
+# for evaluation: pandas, matplotlib

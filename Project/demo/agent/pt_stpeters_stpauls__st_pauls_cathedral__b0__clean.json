@@ -1,0 +1,58 @@
+{
+  "set_id": "pt_stpeters_stpauls__st_pauls_cathedral__b0__clean",
+  "model": "openai/gpt-oss-120b",
+  "quality_thresholds": {
+    "BLUR_LOW": 60.0,
+    "DARK_LOW": 50.0,
+    "ISOLATED_MATCHES": 15,
+    "DUP_MAX_BITS": 4
+  },
+  "agent_checks": {
+    "diagnosis": {
+      "verdict": "good",
+      "cause": "none",
+      "evidence": [
+        "blur_low_fraction 0.0",
+        "dark_fraction 0.0",
+        "isolated_fraction 0.0"
+      ],
+      "advice": "The photos look suitable for reconstruction. No retakes needed; you may optionally remove the few near\u2011duplicate images.",
+      "retake_images": [],
+      "tools_used": [
+        "quality_report"
+      ],
+      "system": "agent_checks"
+    },
+    "recon_used": false,
+    "valid_first_try": true,
+    "grounded": true,
+    "llm_calls": 2,
+    "tokens": 1887,
+    "created": "2026-12-01T16:19:05+00:00"
+  },
+  "agent_recon": {
+    "diagnosis": {
+      "verdict": "good",
+      "cause": "none",
+      "evidence": [
+        "blur_low_fraction 0.0",
+        "dark_fraction 0.0",
+        "isolated_fraction 0.0",
+        "registered_fraction 1.0"
+      ],
+      "advice": "All photos look fine and the reconstruction succeeded. No need to retake any images.",
+      "retake_images": [],
+      "tools_used": [
+        "quality_report",
+        "run_reconstruction"
+      ],
+      "system": "agent_recon"
+    },
+    "recon_used": true,
+    "valid_first_try": true,
+    "grounded": true,
+    "llm_calls": 3,
+    "tokens": 3406,
+    "created": "2026-12-01T16:19:25+00:00"
+  }
+}

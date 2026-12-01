@@ -1,0 +1,43 @@
+{
+  "centre": [
+    -4.821423,
+    1.158424,
+    29.815641
+  ],
+  "scale": 0.063482,
+  "rotation": [
+    [
+      0.559262,
+      -0.033005,
+      -0.828334
+    ],
+    [
+      0.033005,
+      -0.997528,
+      0.06203
+    ],
+    [
+      -0.828334,
+      -0.06203,
+      -0.556791
+    ]
+  ],
+  "set_id": "pt_stpeters_stpauls__st_pauls_cathedral__b0__clean",
+  "registered": 16,
+  "total": 16,
+  "points3D": 2600,
+  "note": "prototype, not evaluated",
+  "gaussians": 774021,
+  "trained_ply": "point_cloud_7499.ply",
+  "val": {
+    "psnr": 15.594902038574219,
+    "ssim": 0.6335917115211487,
+    "lpips": 0.3789985179901123,
+    "ellipse_time": 0.009592771530151367,
+    "num_GS": 774021
+  },
+  "files": {
+    "base_colour": "pt_stpeters_stpauls__st_pauls_cathedral__b0__clean.ply",
+    "full_colour": "pt_stpeters_stpauls__st_pauls_cathedral__b0__clean.sh3.ply"
+  }
+}

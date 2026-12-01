@@ -1,0 +1,3 @@
+system,n,verdict_accuracy,cause_accuracy,false_alarm_rate,miss_rate,overwarn_rate,error_rate,valid_first_try,grounded,reconstruction_rate,median_latency_s,mean_tokens,mean_llm_calls,recovered_calls
+rules,30,0.733,0.87,0.0,0.071,0.0,0.0,,,0.0,0.69,0,0,0
+rules_recon,30,0.9,0.87,0.0,0.0,0.0,0.0,,,1.0,10.29,0,0,0

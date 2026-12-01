@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__clean",
+    "title": "Good capture",
+    "scene": "pt_sacrecoeur_trevi_tajmahal/sacre_coeur",
+    "variant": "clean",
+    "cause": "none",
+    "measured_outcome": "good",
+    "n_images": 16,
+    "recon_status": "ok",
+    "registered": 16,
+    "folder": "sets/pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__clean"
+  },
+  {
+    "id": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial",
+    "title": "Some photos blurry",
+    "scene": "pt_sacrecoeur_trevi_tajmahal/sacre_coeur",
+    "variant": "blur_partial",
+    "cause": "blur",
+    "measured_outcome": "borderline",
+    "n_images": 16,
+    "recon_status": "ok",
+    "registered": 11,
+    "folder": "sets/pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial"
+  },
+  {
+    "id": "pt_stpeters_stpauls__st_pauls_cathedral__b0__clean",
+    "title": "Good capture",
+    "scene": "pt_stpeters_stpauls/st_pauls_cathedral",
+    "variant": "clean",
+    "cause": "none",
+    "measured_outcome": "good",
+    "n_images": 16,
+    "recon_status": "ok",
+    "registered": 16,
+    "folder": "sets/pt_stpeters_stpauls__st_pauls_cathedral__b0__clean"
+  }
+]

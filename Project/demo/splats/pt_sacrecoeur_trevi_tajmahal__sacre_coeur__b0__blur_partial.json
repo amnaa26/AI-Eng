@@ -1,0 +1,37 @@
+{
+  "centre": [
+    -1.051198,
+    3.59257,
+    16.119778
+  ],
+  "scale": 0.093399,
+  "rotation": [
+    [
+      0.964457,
+      -0.027163,
+      -0.26284
+    ],
+    [
+      0.027163,
+      -0.979242,
+      0.200868
+    ],
+    [
+      -0.26284,
+      -0.200868,
+      -0.943699
+    ]
+  ],
+  "set_id": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial",
+  "registered": 11,
+  "total": 16,
+  "points3D": 1073,
+  "note": "prototype, not evaluated",
+  "gaussians": 1073609,
+  "trained_ply": "point_cloud_7499.ply",
+  "val": null,
+  "files": {
+    "base_colour": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial.ply",
+    "full_colour": "pt_sacrecoeur_trevi_tajmahal__sacre_coeur__b0__blur_partial.sh3.ply"
+  }
+}
