@@ -9,4 +9,5 @@ Order on Kaggle (CPU is enough):
 3. `run`     : COLMAP on every set -> `benchmark/results.jsonl` (resumable, saved after every set)
 4. `summary` : outcome table per variant
 
-
+Rules: tune thresholds and prompts on `dev` only. Never change them after looking at `held_out`.
+The images come from the Kaggle competition: do not redistribute them.
