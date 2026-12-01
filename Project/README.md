@@ -171,7 +171,6 @@ so on duplicate-heavy sets the app's rules can warn where the evaluated rules di
 | `demo/` | Demo photo sets with their saved reconstructions, saved agent answers and Gaussian splats. This public copy includes only the 3 sets that have splats; the photos are Kaggle competition data. |
 | `docs/REPORT.md` | Report: ablations, results, failure analysis, limitations |
 | `rules.json` | Dev-tuned rule setting used in the evaluation |
-| `API_CONTRACT.md` | The API the frontend uses |
 | `splat/` | Gaussian splatting experiment for demo sets (prototype, not evaluated, see below) |
 
 ## We also tried: Gaussian splatting (prototype, not evaluated)
