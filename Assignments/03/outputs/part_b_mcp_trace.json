@@ -1,0 +1,327 @@
+[
+  {
+    "step": "initialize",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "part-b-tracer",
+          "version": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "step": "initialize result",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "capabilities": {
+          "experimental": {},
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "rag-search-server",
+          "version": ""
+        }
+      }
+    }
+  },
+  {
+    "step": "notifications/initialized (no id, no reply)",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "step": "tools/list",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "step": "tools/list result",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "description": "\nSearch the documents of a cafe called The Wandering Kettle.\n\nUse this to answer questions about the menu, prices, opening hours,\nlocation, wifi and power sockets, allergies and dietary options, the\nstaff handbook, and the history of the shop.\n\nArgs:\n    query: What to search for, e.g. \"opening hour... [460 chars total]",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "top_k": {
+                  "default": 5,
+                  "title": "Top K",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object",
+              "title": "searchArguments"
+            },
+            "name": "search",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "searchOutput"
+            }
+          },
+          {
+            "description": "\nSearch the cafe documents section by section. Prefer this over search.\n\nEvery result is one short headed section (for example \"ANIMALS\" in\nfaq.txt or \"NUTS\" in allergens.txt) instead of a whole file, so the\nanswer is easier to find. Run it once per topic; for a question with\nseveral parts, call it ... [740 chars total]",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "title": "Query",
+                  "type": "string"
+                },
+                "top_k": {
+                  "default": 3,
+                  "title": "Top K",
+                  "type": "integer"
+                },
+                "source": {
+                  "default": "",
+                  "title": "Source",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object",
+              "title": "search_sectionsArguments"
+            },
+            "name": "search_sections",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "search_sectionsOutput"
+            }
+          },
+          {
+            "description": "\nList the names of the document files that can be searched.\n\nUse this when the question is about what information is available,\nnot about the contents of the cafe documents.\n\nReturns:\n    The file names, one per line.\n",
+            "inputSchema": {
+              "properties": {},
+              "type": "object",
+              "title": "list_documentsArguments"
+            },
+            "name": "list_documents",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "list_documentsOutput"
+            }
+          },
+          {
+            "description": "\nReturn one document file in full, by its exact file name.\n\nUse this when the file name is already known, for example from\nlist_documents. To find something by meaning, use search instead.\n\nArgs:\n    name: The file name, e.g. \"faq.txt\"\n\nReturns:\n    The whole text of that file.\n",
+            "inputSchema": {
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object",
+              "title": "get_documentArguments"
+            },
+            "name": "get_document",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "get_documentOutput"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "tools/call search_sections",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "search_sections",
+        "arguments": {
+          "query": "can I sit outside with an animal",
+          "top_k": 2
+        }
+      }
+    }
+  },
+  {
+    "step": "tools/call search_sections result",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "text": "[1] source: faq.txt | section: ANIMALS (distance: 0.180)\nThe Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere.\n\n[2] sou... [573 chars total]",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "result": "[1] source: faq.txt | section: ANIMALS (distance: 0.180)\nThe Wandering Kettle - Questions We Get Asked\nANIMALS\n\nDogs are welcome on the small terrace at the top of the stairs, but not\ninside the room itself. There is a water bowl by the terrace door. Assistance\nanimals are welcome anywhere.\n\n[2] sou... [573 chars total]"
+        }
+      }
+    }
+  },
+  {
+    "step": "tools/call list_documents",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "list_documents",
+        "arguments": {}
+      }
+    }
+  },
+  {
+    "step": "tools/call list_documents result",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "text": "allergens.txt\nfaq.txt\nhours_access.txt\nmenu_drinks.txt\nmenu_food.txt\nstaff_handbook.txt\nstory.txt",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "result": "allergens.txt\nfaq.txt\nhours_access.txt\nmenu_drinks.txt\nmenu_food.txt\nstaff_handbook.txt\nstory.txt"
+        }
+      }
+    }
+  },
+  {
+    "step": "tools/call with a bad argument",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "search_sections",
+        "arguments": {
+          "query": "milk",
+          "top_k": 50
+        }
+      }
+    }
+  },
+  {
+    "step": "tool error result (isError)",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "text": "Error executing tool search_sections: top_k must be between 1 and 10, got 50",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  {
+    "step": "unknown method",
+    "direction": "client -> server",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/explode"
+    }
+  },
+  {
+    "step": "JSON-RPC error",
+    "direction": "server -> client",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "tools/explode"
+      }
+    }
+  }
+]
